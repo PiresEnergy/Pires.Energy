@@ -84,7 +84,7 @@
       });
     });
 
-    var elementos = document.querySelectorAll('.scroll-reveal, .reveal');
+    var elementos = document.querySelectorAll('.scroll-reveal, .reveal, .reveal-left, .reveal-right');
 
     if (reduzirMovimento || !('IntersectionObserver' in window)) {
       elementos.forEach(function (el) { el.classList.add('is-visible'); });
@@ -101,6 +101,25 @@
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
 
     elementos.forEach(function (el) { observer.observe(el); });
+  }
+
+
+  /* Inicia o vídeo sem som quando ele fica visível e pausa ao sair. */
+  function configurarVideoVisivel() {
+    var video = document.querySelector('.hero__video-frame video');
+    if (!video || !('IntersectionObserver' in window)) return;
+    video.muted = true;
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var tentativa = video.play();
+          if (tentativa && typeof tentativa.catch === 'function') tentativa.catch(function () {});
+        } else {
+          video.pause();
+        }
+      });
+    }, { threshold: 0.55 });
+    observer.observe(video);
   }
 
   /* Perguntas frequentes (abre uma por vez) */
@@ -138,7 +157,7 @@
         'Meu WhatsApp é ' + whatsappCliente + ' e minha conta de energia fica em torno de ' + valorConta + '. ' +
         'Quero saber como economizar!';
 
-      window.open(linkWhatsapp(mensagem), '_blank', 'noopener,noreferrer');
+      window.location.href = linkWhatsapp(mensagem);
     });
   }
 
@@ -147,6 +166,7 @@
     configurarHeaderScroll();
     configurarRolagemSuave();
     configurarRevelacaoAoRolar();
+    configurarVideoVisivel();
     configurarFAQ();
     configurarFormulario();
   });
