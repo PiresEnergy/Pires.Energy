@@ -1,0 +1,13 @@
+VÍDEO UTILIZADO NO PROJETO
+
+O único vídeo da landing page é:
+
+video-principal.mp4
+
+Ele aparece na seção principal da página.
+
+Para substituir no futuro:
+1. Use um arquivo MP4 otimizado para web.
+2. Mantenha exatamente o nome video-principal.mp4.
+3. Substitua o arquivo existente nesta pasta.
+4. Evite arquivos muito grandes para não prejudicar o carregamento no celular.

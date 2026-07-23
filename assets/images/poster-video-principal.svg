@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="vg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A1A2F"/>
+      <stop offset="1" stop-color="#123049"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#vg1)"/>
+  <circle cx="400" cy="185" r="52" fill="#17B26A"/>
+  <path d="M385 160l58 25-58 25z" fill="#FFFFFF"/>
+  <text x="400" y="295" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">Vídeo principal — João Pires</text>
+  <text x="400" y="326" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#9FC7B4" text-anchor="middle">Troque por assets/videos/video-principal.mp4</text>
+</svg>
